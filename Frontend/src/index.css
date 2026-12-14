@@ -1,0 +1,25 @@
+:root {
+  --background: #151515;
+  --text-primary: #F2F0EB;
+  --text-secondary: #A6A29B;
+  --surface: #222222;
+  --contrast: #B66B78;
+  --border: #383838;
+}
+
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  font-family: "IBM Plex Mono", monospace;
+  background-color: var(--background);
+  color: var(--text-primary);
+
+}
+
+#root{
+  min-height: 100vh;  
+}
