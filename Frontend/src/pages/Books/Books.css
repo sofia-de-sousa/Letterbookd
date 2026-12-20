@@ -1,0 +1,265 @@
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px;
+}
+
+.books-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.books-heading h1 {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 36px;
+    color: var(--text-primary);
+}
+
+.books-heading p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.books-form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 16px;
+    gap: 12px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.books-search-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--text-secondary);
+}
+
+.books-form input {
+    flex-grow: 1;
+    min-width: 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    background-color: transparent;
+    border: none;
+    color: var(--text-primary);
+}
+
+.books-form input::placeholder {
+    color: var(--text-secondary);
+    opacity: 1;
+}
+
+.books-form input:focus {
+    outline: none;
+}
+
+.books-form:has(input:focus-visible) {
+    border-color: var(--contrast);
+}
+
+.books-form button {
+    padding: 12px 16px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    background-color: var(--contrast);
+    color: var(--text-primary);
+    border: none;
+    border-radius: 12px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.books-form button:hover {
+    background-color: #985461;
+    color: #FFFFFF;
+}
+
+.books-catalog {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.books-catalog-toolbar {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+}
+
+.books-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-buttons {
+    width: 110px;
+    height: 36px;
+    padding: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    background-color: var(--surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border 0.3s ease;
+}
+
+.filter-buttons:hover,
+.selected-button {
+    background-color: var(--contrast);
+    color: var(--text-primary);
+    border: 1px solid var(--contrast);
+}
+
+.sort-select {
+    padding: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    background-color: var(--surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.book-cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px;
+    aspect-ratio: 2/3;
+    overflow: hidden;
+    background-color: var(--cover-color);
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.book-cover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 8px 20px 0px rgba(0, 0, 0, 0.671);
+}
+
+.book-cover h3 {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 20px;
+    color: var(--text-primary);
+}
+
+.book-cover p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 15px;
+    color: #D8D8D8;
+}
+
+
+
+.book-cover-top {
+    display: flex;
+    gap: 4px;
+    font-family: 'IBM Plex Mono';
+    font-size: 11px;
+}
+
+.book-cover-top span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    width: 80px;
+    height: 32px;
+    padding: 8px;
+    border: 1px solid var(--text-primary);
+    border-radius: 999px;
+}
+
+.book-cover-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.no-books-found {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 48px 0px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    color: var(--text-secondary);
+}
+
+@media (max-width:900px) {
+    .books-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 24px;
+    }
+
+    .books-catalog-toolbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .books-filters {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .filter-buttons {
+        width: 100px;
+        font-size: 12px;
+    }
+
+    .books-sort {
+        width: 100%;
+    }
+
+    .sort-select {
+        width: 100%;
+    }
+
+    .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .book-cover {
+        padding: 8px;
+    }
+
+    .book-cover h3 {
+        font-size: 18px;
+    }
+
+    .book-cover p {
+        font-size: 13px
+    }
+
+    .book-cover-top {
+        flex-direction: column;
+        font-size: 11px;
+    }
+
+    .book-cover-top span {
+        width: 64px;
+        height: 24px;
+    }
+}
+

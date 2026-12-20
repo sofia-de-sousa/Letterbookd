@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { renderStars } from '../../utils/helpers'
 import './Home.css'
 
 const reviews = [
@@ -17,13 +18,6 @@ const reviews = [
         comment: 'A thought-provoking story that stays with you long after reading.'
     }
 ]
-
-function renderStars(rating) {
-    const fullStars = '★'.repeat(Math.floor(rating))
-    const halfStar = '½'.repeat((rating) % 1 === 0.5 ? 1 : 0)
-    const stars = `${fullStars}${halfStar}`
-    return stars
-}
 
 function Home() {
     const [currentIndex, setCurrentIndex] = useState(0)

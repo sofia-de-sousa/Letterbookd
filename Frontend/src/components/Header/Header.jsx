@@ -4,7 +4,7 @@ function Header() {
     return (
         <header>
             <div className='header-container'>
-                <a class='logo' href="#">letterbookd</a>
+                <a class='logo' href="#">Letterbookd</a>
                 <nav>
                     <ul className='nav-links'>
                         <li><a href="#">Activity</a></li>
